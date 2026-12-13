@@ -1,0 +1,32 @@
+name: file-map
+description: Validate a directory's file structure against a declared map
+
+inputs:
+  root:
+    description: Directory to validate, relative to the workspace
+    required: false
+    default: "."
+  map:
+    description: Path to the map file, relative to the root
+    required: false
+    default: "file-map"
+  allow:
+    description: Space separated paths that are permitted regardless of the map
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MAP_ROOT: ${{ inputs.root }}
+        MAP_FILE: ${{ inputs.map }}
+        MAP_ALLOW: ${{ inputs.allow }}
+      run: |
+        set -euo pipefail
+        arguments=(--root "$MAP_ROOT" --map "$MAP_FILE")
+        for allowed in $MAP_ALLOW; do
+          arguments+=(--allow "$allowed")
+        done
+        PYTHONPATH="$GITHUB_ACTION_PATH" python3 -m file_map "${arguments[@]}"

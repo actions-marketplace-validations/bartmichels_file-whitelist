@@ -1,0 +1,11 @@
+file_map/
+  *.py
+tests/
+  *.py
+.github/
+  workflows/
+    *.yml
+action.yml
+justfile
+file-map
+.gitignore
