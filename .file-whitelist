@@ -1,0 +1,10 @@
+.file-whitelist
+.gitignore
+action.yml
+file-whitelist.sh
+justfile
+tests/
+    *.sh
+.github/
+    workflows/
+        *.yml
