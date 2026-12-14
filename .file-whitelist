@@ -1,11 +1,13 @@
 .file-whitelist
 .gitignore
 .golangci.yml
+LICENSE
 action.yml
 go.mod
 main.go
 tests/
     *.sh
 .github/
+    dependabot.yml
     workflows/
         *.yml
